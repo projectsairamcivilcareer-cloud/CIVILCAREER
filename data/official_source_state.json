@@ -7,7 +7,7 @@
       "category": "btech-regulations",
       "source_url": "https://jntukucen.ac.in/wp-content/uploads/2023/11/R23-REGULATIONS.pdf",
       "final_url": "https://jntukucen.ac.in/wp-content/uploads/2023/11/R23-REGULATIONS.pdf",
-      "checked_at": "2026-12-10T16:51:53.459661+00:00",
+      "checked_at": "2026-12-11T18:10:56.996837+00:00",
       "sha256": "8082f2d60075a807d7ee7b731886b4402992e691bc8e5f3eb8e3888d419f01a2",
       "content_type": "application/pdf",
       "bytes": 1478417,
@@ -22,7 +22,7 @@
       "category": "diploma-syllabus",
       "source_url": "https://polytechnic.aec.edu.in/docs/syllabus/C_23/CE.pdf",
       "final_url": "https://polytechnic.aec.edu.in/docs/syllabus/C_23/CE.pdf",
-      "checked_at": "2026-12-10T16:51:53.459661+00:00",
+      "checked_at": "2026-12-11T18:10:56.996837+00:00",
       "sha256": "7bd3569ccff44cee3e152332fb180607a5db25594b20fb774543ca22d8829997",
       "content_type": "text/html",
       "bytes": 1607,
@@ -37,12 +37,12 @@
       "category": "gate-syllabus",
       "source_url": "https://gate2027.iitm.ac.in/exam_papers_and_syllabus",
       "final_url": "https://gate2027.iitm.ac.in/exam_papers_and_syllabus",
-      "checked_at": "2026-12-10T16:51:53.459661+00:00",
-      "sha256": "7fbf7406f1c3e6ea8cead70778b9f2900106015eee1910deae3ad3a5cd3b3cb2",
+      "checked_at": "2026-12-11T18:10:56.996837+00:00",
+      "sha256": "82c95e4de943d6a7573f3afa82112632266e47b5124330edfe07f15bdf7ad5a3",
       "content_type": "text/html; charset=utf-8",
-      "bytes": 55698,
+      "bytes": 55695,
       "status": "changed",
-      "archive_file": "data/official_source_archive/gate-2027-official-syllabus-7fbf7406f1c3e6ea.html",
+      "archive_file": "data/official_source_archive/gate-2027-official-syllabus-82c95e4de943d6a7.html",
       "review_status": "pending_official_content_validation"
     },
     "upsc-ese-2027-notification": {
@@ -59,7 +59,7 @@
       "status": "changed",
       "archive_file": "data/official_source_archive/upsc-ese-2027-notification-7c929608442e3a6a.html",
       "review_status": "pending_official_content_validation",
-      "last_error_at": "2026-12-10T16:51:53.459661+00:00",
+      "last_error_at": "2026-12-11T18:10:56.996837+00:00",
       "last_error": "HTTP Error 404: Not Found",
       "last_attempt_status": "fetch_failed"
     },
@@ -70,7 +70,7 @@
       "category": "competitive-notification-syllabus",
       "source_url": "https://ssc.gov.in/",
       "final_url": "https://ssc.gov.in/",
-      "checked_at": "2026-12-10T16:51:53.459661+00:00",
+      "checked_at": "2026-12-11T18:10:56.996837+00:00",
       "sha256": "46fea9315e31270398331aacdbe831fed13f8d7a40a7b539535341e7bd752949",
       "content_type": "text/html",
       "bytes": 80649,
@@ -82,7 +82,7 @@
       "id": "rrb-official-railway-recruitment",
       "title": "Railway Recruitment Boards — official Indian Railways recruitment portal",
       "source_url": "https://www.rrbcdg.gov.in/",
-      "last_error_at": "2026-12-10T16:51:53.459661+00:00",
+      "last_error_at": "2026-12-11T18:10:56.996837+00:00",
       "last_error": "<urlopen error timed out>",
       "last_attempt_status": "fetch_failed"
     },
@@ -90,10 +90,10 @@
       "id": "appsc-official-recruitment-notifications",
       "title": "Andhra Pradesh Public Service Commission — official notifications and examinations",
       "source_url": "https://psc.ap.gov.in/",
-      "last_error_at": "2026-12-10T16:51:53.459661+00:00",
-      "last_error": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+      "last_error_at": "2026-12-11T18:10:56.996837+00:00",
+      "last_error": "<urlopen error timed out>",
       "last_attempt_status": "fetch_failed"
     }
   },
-  "last_run_at": "2026-12-10T16:51:53.459661+00:00"
+  "last_run_at": "2026-12-11T18:10:56.996837+00:00"
 }

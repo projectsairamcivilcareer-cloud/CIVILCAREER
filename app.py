@@ -290,8 +290,15 @@ def public_session_guard():
 
 @app.context_processor
 def inject_current_profile_photo():
-    """Make the logged-in student's saved photo available to page templates."""
+    """Load the saved photo only on templates that actually render it.
+
+    Most authenticated pages do not display the profile photo. Avoid opening
+    an extra PostgreSQL connection for every page render; dashboard already
+    supplies its profile photo explicitly.
+    """
     if "student_id" not in session:
+        return {"profile_photo": None}
+    if request.endpoint not in {"profile", "government", "diploma", "btech", "gate"}:
         return {"profile_photo": None}
     connection = None
     try:

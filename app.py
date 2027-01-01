@@ -123,6 +123,35 @@ def add_site_date_formatter(response):
 
 
 
+@app.before_request
+def record_request_start_time():
+    # Lightweight timing marker; never records query strings or student data.
+    request.environ["civilcareer_request_started_at"] = time.perf_counter()
+
+
+@app.after_request
+def add_performance_diagnostics_and_static_cache(response):
+    started_at = request.environ.get("civilcareer_request_started_at")
+    if started_at is not None and request.endpoint != "static":
+        elapsed_ms = (time.perf_counter() - started_at) * 1000
+        app.logger.info(
+            "[PAGE PERF] method=%s path=%s status=%s duration_ms=%.1f",
+            request.method,
+            request.path,
+            response.status_code,
+            elapsed_ms,
+        )
+
+    # Cache only public static assets. HTML and authenticated responses remain
+    # uncached; unversioned assets use a short cache to avoid stale deployments.
+    if request.endpoint == "static" and response.status_code == 200:
+        if request.args.get("v"):
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        else:
+            response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
+
+
 @app.template_filter("date_dmy")
 def format_date_dmy(value):
     """Display stored timestamps in Indian Standard Time (IST)."""
@@ -261,8 +290,15 @@ def public_session_guard():
 
 @app.context_processor
 def inject_current_profile_photo():
-    """Make the logged-in student's saved photo available to page templates."""
+    """Load the saved photo only on templates that actually render it.
+
+    Most authenticated pages do not display the profile photo. Avoid opening
+    an extra PostgreSQL connection for every page render; dashboard already
+    supplies its profile photo explicitly.
+    """
     if "student_id" not in session:
+        return {"profile_photo": None}
+    if request.endpoint not in {"profile", "government", "diploma", "btech", "gate"}:
         return {"profile_photo": None}
     connection = None
     try:
